@@ -1,52 +1,219 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BoatAuthorized: 
-      $ref: "https://smart-data-models.github.io/dataModel.Ports/BoatAuthorized/model.yaml#/BoatAuthorized"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Ports/BoatAuthorized/swagger.yaml
 info:
-  description:  |
-    The data model is intended to provide information on the boats authorized to operate within the port according to the ISO 8666 standard for Boat Category. This repository is created by type of category of boat (pleasure craft, trade, passengers, ...). For each type of category, a list of optional subtypes of category can be associated.
   title: BoatAuthorized
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BoatAuthorized
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Ports/BoatAuthorized/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Ports/BoatAuthorized/examples/example-normalized.jsonld"
+  description: The data model is intended to provide information on the boats authorized to operate within the port according to the ISO 8666 standard for Boat Category. This repository is created by type of category of boat (pleasure craft, trade, passengers, ...). For each type of category, a list of optional subtypes of category can be associated.
+  version: 0.0.1
+externalDocs:
+  description: BoatAuthorized data model
+  url: https://github.com/smart-data-models/dataModel.Ports/tree/master/BoatAuthorized
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBoatAuthorizedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BoatAuthorized
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BoatAuthorized'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Ports/BoatAuthorized/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BoatAuthorized:BoatAuthorized:MNCA-NCE-BA-001-yatching
+                    type: BoatAuthorized
+                    alternateName: Riviera Port - Autorized Boats in the port
+                    areaServed: Nice Port
+                    dateLastReported: '2021-12-31T23:59:59'
+                    description: List of Type and SubType of boats authorized to move and moor in the harbor
+                    location:
+                      type: Point
+                      coordinates:
+                      - 23
+                      - 45
+                    maxDraft: 6.0
+                    maxLength: 35
+                    maxTonnage: 3855
+                    maxWidth: 15
+                    minLength: 3
+                    name: Riviera-Port-NCE-BA-001-yatching
+                    openingHoursSpecification:
+                    - dayOfWeek: Monday
+                      opens: 07:00:00
+                      closes: '20:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Tuesday
+                      opens: 07:00:00
+                      closes: '20:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Wednesday
+                      opens: 07:00:00
+                      closes: '20:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Thursday
+                      opens: 07:00:00
+                      closes: '20:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Friday
+                      opens: 07:00:00
+                      closes: '20:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Saturday
+                      opens: 08:30:00
+                      closes: '21:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Sunday
+                      opens: 08:30:00
+                      closes: '20:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: PublicHolidays
+                      opens: 08:30:00
+                      closes: '19:30:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    boatSubType:
+                    - monoHull
+                    - catamaran
+                    - yacht
+                    - sailboat
+                    - jetSki
+                    boatType: yatching
+                    refSeaPort: urn:ngsi-ld:SeaPort:Riviera-Port-NCE-SP-001
+                    seeAlso: https://ccinicecotedazur/docs/port-nice_z-card_2015
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Ports/BoatAuthorized/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BoatAuthorized:BoatAuthorized:MNCA-NCE-BA-001-yatching
+                    type: BoatAuthorized
+                    alternateName:
+                      type: Property
+                      value: Riviera Port - Autorized Boats in the port
+                    areaServed:
+                      type: Property
+                      value: Nice Port
+                    description:
+                      type: Property
+                      value: List of Type and SubType of boats authorized to move and moor in the harbor
+                    maxDraft:
+                      type: Property
+                      value: 6.0
+                    maxLength:
+                      type: Property
+                      value: 35
+                    maxTonnage:
+                      type: Property
+                      value: 3855
+                    maxWidth:
+                      type: Property
+                      value: 15
+                    minLength:
+                      type: Property
+                      value: 3
+                    name:
+                      type: Property
+                      value: Riviera-Port-NCE-BA-001-yatching
+                    openingHoursSpecification:
+                      type: object
+                      value:
+                      - dayOfWeek: Monday
+                        opens: 07:00:00
+                        closes: '20:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Tuesday
+                        opens: 07:00:00
+                        closes: '20:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Wednesday
+                        opens: 07:00:00
+                        closes: '20:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Thursday
+                        opens: 07:00:00
+                        closes: '20:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Friday
+                        opens: 07:00:00
+                        closes: '20:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Saturday
+                        opens: 08:30:00
+                        closes: '21:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Sunday
+                        opens: 08:30:00
+                        closes: '20:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: PublicHolidays
+                        opens: 08:30:00
+                        closes: '19:30:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                    boatSubType:
+                      type: Property
+                      value:
+                      - monoHull
+                      - catamaran
+                      - yacht
+                      - sailboat
+                      - jetSki
+                    boatType:
+                      type: Property
+                      value: yatching
+                    refSeaPort:
+                      type: Relationship
+                      object: urn:ngsi-ld:SeaPort:Riviera-Port-NCE-SP-001
+                    seeAlso:
+                      type: Property
+                      value: https://ccinicecotedazur/docs/port-nice_z-card_2015
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+components:
+  schemas:
+    BoatAuthorized:
+      $ref: https://smart-data-models.github.io/dataModel.Ports/BoatAuthorized/model.yaml#/BoatAuthorized

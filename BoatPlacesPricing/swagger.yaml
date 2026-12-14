@@ -1,52 +1,203 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BoatPlacesPricing: 
-      $ref: "https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/model.yaml#/BoatPlacesPricing"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/swagger.yaml
 info:
-  description:  |
-    The purpose of the data model is to provide information on the pricing of mooring rings by category (length / Width). The information received relates only to pleasure boats and excludes commercial and passenger transport boats. The information on the Spot categories for boats is taken from the ISO 8666 standard.
   title: BoatPlacesPricing
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BoatPlacesPricing
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/examples/example-normalized.jsonld"
+  description: The purpose of the data model is to provide information on the pricing of mooring rings by category (length / Width). The information received relates only to pleasure boats and excludes commercial and passenger transport boats. The information on the Spot categories for boats is taken from the ISO 8666 standard.
+  version: 0.0.1
+externalDocs:
+  description: BoatPlacesPricing data model
+  url: https://github.com/smart-data-models/dataModel.Ports/tree/master/BoatPlacesPricing
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBoatPlacesPricingEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BoatPlacesPricing
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BoatPlacesPricing'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BoatPlacePricing:BoatPlacePricing:MNCA-BPP-Range-FG
+                    type: BoatPlacesPricing
+                    alternateName: Riviera Port - Pricing of the Places by Categories
+                    areaServed: Riviera Port
+                    dateLastReported: '2020-03-17T08:45:00Z'
+                    description: Pricing of the Places by Categories
+                    fairing:
+                      day: 17.3
+                      week: 87.0
+                      month: 260.9
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 100
+                          - 0
+                        - - 101
+                          - 0
+                        - - 101
+                          - 1
+                        - - 100
+                          - 1
+                        - - 100
+                          - 0
+                    maxDraft: 2.55
+                    maxLength: 7.99
+                    maxWidth: 2.8
+                    minLength: 7
+                    name: Riviera-Port-NCE-SPAP-BPA-Range-FG
+                    passage:
+                      day: 29.45
+                      week: 200.15
+                      month: 821.2
+                    period: season
+                    refSeaPort: urn:ngsi-ld:SeaPort:Riviera-Port-NCE-SP-001
+                    resident:
+                      month: 760.41
+                      annual: 9125.0
+                    seeAlso: https://ccinicecotedazur/docs/tarifs-plaisance-yachting-ports-passage-2019
+                    spotCategoryRange:
+                    - F
+                    - G
+                    validFrom: '2021-01-01T17:21:20Z'
+                    validThrough: '2021-02-10T17:21:20Z'
+                    wintering:
+                      day: 27.0
+                      week: 185.0
+                      month: 775.0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BoatPlacePricing:BoatPlacePricing:MNCA-BPP-Range-FG
+                    type: BoatPlacePricing
+                    alternateName:
+                      type: Property
+                      value: Riviera Port - Pricing of the Places by Categories
+                    areaServed:
+                      type: Property
+                      value: Riviera Port
+                    dateLastReported:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-03-17T08:45:00Z'
+                    description:
+                      type: Property
+                      value: Pricing of the Places by Categories
+                    fairing:
+                      type: Property
+                      value:
+                        day: 17.3
+                        week: 87.0
+                        month: 260.9
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 100
+                            - 0
+                          - - 101
+                            - 0
+                          - - 101
+                            - 1
+                          - - 100
+                            - 1
+                          - - 100
+                            - 0
+                    maxDraft:
+                      type: Property
+                      value: 2.55
+                    maxLength:
+                      type: Property
+                      value: 7.99
+                    maxWidth:
+                      type: Property
+                      value: 2.8
+                    minLength:
+                      type: Property
+                      value: 7
+                    name:
+                      type: Property
+                      value: Riviera-Port-NCE-SPAP-BPA-Range-FG
+                    passage:
+                      type: Property
+                      value:
+                        day: 29.45
+                        week: 200.15
+                        month: 821.2
+                    period:
+                      type: Property
+                      value: season
+                    refSeaPort:
+                      type: Relationship
+                      value: urn:ngsi-ld:SeaPort:Riviera-Port-NCE-SP-001
+                    resident:
+                      type: Property
+                      value:
+                        month: 760.41
+                        annual: 9125.0
+                    seeAlso:
+                      type: Property
+                      value: https://ccinicecotedazur/docs/tarifs-plaisance-yachting-ports-passage-2019
+                    spotCategoryRange:
+                      type: Property
+                      value:
+                      - F
+                      - G
+                    validFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-10T17:21:20Z'
+                    validThrough:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-10T17:21:20Z'
+                    wintering:
+                      type: Property
+                      value:
+                        day: 27.0
+                        week: 185.0
+                        month: 775.0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Ports/master/context.jsonld
+components:
+  schemas:
+    BoatPlacesPricing:
+      $ref: https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/model.yaml#/BoatPlacesPricing
