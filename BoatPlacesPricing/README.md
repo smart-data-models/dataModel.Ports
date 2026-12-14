@@ -7,7 +7,7 @@ Version: 0.0.1
 The purpose of the data model is to provide information on the pricing of mooring rings by category (length / Width). The information received relates only to pleasure boats and excludes commercial and passenger transport boats. The information on the Spot categories for boats is taken from the ISO 8666 standard.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Ports/BoatPlacesPricing/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Ports/blob/master/BoatPlacesPricing/doc/spec.md)
 
